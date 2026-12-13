@@ -9,9 +9,11 @@ import threading
 
 import velopack
 
-# "latest/download" always serves the newest release's files. Asking GitHub's API instead would be
-# limited to 60 requests an hour per IP address.
-RELEASE_FILES = "https://github.com/SpeakingInBits/3d-models/releases/latest/download/"
+# Velopack finds releases through GitHub's API. The plain "releases/latest/download/" URL doesn't
+# work: GitHub redirects release files to release-assets.githubusercontent.com, and Velopack's
+# download client gets a 404 there, so installed copies never saw an update. The API allows 60
+# requests an hour per IP address without signing in, plenty for one check each time the app opens.
+REPO = "https://github.com/SpeakingInBits/3d-models"
 
 
 def run_install_hooks():
@@ -24,7 +26,8 @@ class Updater:
         self.update = None  # set once a newer version has finished downloading
         try:
             # CONFIGURATOR_UPDATE_SOURCE, a folder of packaged releases, tries out an update first
-            source = os.environ.get("CONFIGURATOR_UPDATE_SOURCE") or RELEASE_FILES
+            source = (os.environ.get("CONFIGURATOR_UPDATE_SOURCE")
+                      or velopack.GithubSource(REPO, None, False))  # no token, no prereleases
             self.manager = velopack.UpdateManager(source)
         except Exception:  # not installed
             self.manager = None
