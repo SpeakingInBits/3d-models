@@ -2,7 +2,7 @@
 slicer or CAD tool.
 
 Uses the lettering, sizes and thicknesses from sarahtopia_sign.py. The words are plain solids,
-without the clear backing or the copy of "Sarah" behind the name. Run from the repo root:
+without the outline, the pocket or the cuts. Run from the repo root:
 
     .venv/Scripts/python sarahtopia-sign/export_words.py
 
