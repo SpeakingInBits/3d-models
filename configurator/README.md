@@ -100,6 +100,12 @@ a new version is out, the app downloads it in the background and installs it the
 opens, or right away with **Restart now**. The window comes to the front when that button appears,
 so it isn't missed behind other windows.
 
+The app finds new releases through GitHub's API. Versions 0.4.3 and earlier used the plain
+`releases/latest/download/` link, which Velopack can't follow to GitHub's file storage, so they never
+find an update. To get onto a version that updates itself, download
+`ModelConfigurator-win-x64-Setup.exe` from the
+[latest release](https://github.com/SpeakingInBits/3d-models/releases/latest) once and run it.
+
 To publish a version, open **Actions > Release > Run workflow** on `main` and choose what's in it,
 which picks the next version number. The workflow builds the package, checks that every model builds
 with the packaged worker, and creates the release. Pull requests that change the app or its
