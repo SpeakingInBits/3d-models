@@ -18,3 +18,9 @@ custom-builds/
 .idea/
 Thumbs.db
 .DS_Store
+
+# Blender backups
+*.blend1
+
+# Full-resolution intermediate mesh for the baroque applique (about 100 MB)
+baroque-applique/out/applique_full.ply
