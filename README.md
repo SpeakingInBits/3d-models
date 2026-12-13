@@ -9,6 +9,7 @@ Each model lives in its own folder with its source script, ready-to-print STLs a
 | [aquarium-planter](aquarium-planter/) | Planter with a perforated feeding cup and a slotted plant basket, on hooks or in a two-piece tray that rests on a framed tank's inner lip |
 | [aquarium-basket](aquarium-basket/) | Grid-walled plant basket, like a dishwasher cutlery basket, with built-in hooks; two hang side by side along a framed tank's end wall |
 | [tip-cup-jar](tip-cup-jar/) | Coffee-cup tip jar with a screw-on coin-slot lid and recessed sticker spots |
+| [baroque-applique](baroque-applique/) | French Baroque-style acanthus-scroll applique with a flat back, to print or to use as a master for a silicone mold; finished in Blender |
 | [phone-stand](phone-stand/) | Charging stand for an iPhone 14 Pro Max on MagSafe with an Apple Watch charger pad |
 | [sarahtopia-sign](sarahtopia-sign/) | 30 in above-door sign: TOPIA block letters with "Sarah" in script set into a pocket on the front, in bed-sized pieces joined with hot glue |
 | [sticker-stand](sticker-stand/) | Double-sided upside-down T desktop stand with four recessed sticker spots on each side |
