@@ -15,9 +15,9 @@ Outputs go to sarahtopia-sign/out/words:
 
 from pathlib import Path
 
-from build123d import Compound, Mesher, Plane, Pos, export_step, export_stl, extrude
+from build123d import Compound, Mesher, Plane, Pos, export_step, extrude
 
-from sarahtopia_sign import BACK_T, NAME, NAME_T, WORD, fuse, layout
+from sarahtopia_sign import BACK_T, NAME, NAME_T, WORD, fuse, layout, save_stl
 
 OUT = Path(__file__).parent / "out" / "words"
 
@@ -30,8 +30,8 @@ def main():
     name_solid = extrude(Plane.XY.offset(BACK_T) * name, amount=NAME_T)
     name_solid.label = NAME
 
-    export_stl(word, OUT / "topia.stl")
-    export_stl(Pos(0, 0, -BACK_T) * name_solid, OUT / "sarah.stl")
+    save_stl(word, OUT / "topia.stl")
+    save_stl(Pos(0, 0, -BACK_T) * name_solid, OUT / "sarah.stl")
 
     mesher = Mesher()
     mesher.add_shape(word, linear_deflection=0.05, angular_deflection=0.2, part_number=WORD)
