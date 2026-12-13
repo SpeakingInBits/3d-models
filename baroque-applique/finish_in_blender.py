@@ -16,6 +16,7 @@ import bmesh
 import bpy
 
 OUT = Path(__file__).resolve().parent / "out"
+CONFIGURATOR = False    # runs inside Blender, not in the configurator app
 TARGET_TRIANGLES = 300_000   # far more detail than a 0.4 mm nozzle prints, and a 15 MB STL
 SAMPLES = 64
 

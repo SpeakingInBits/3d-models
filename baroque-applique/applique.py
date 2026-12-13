@@ -30,6 +30,7 @@ SMOOTH = 0.25            # blur that softens stroke edges and the creases betwee
 MIN_WIDTH = 2.4          # thinnest stroke, so fine tips still print with a 0.4 mm nozzle
 
 OUT = Path(__file__).parent / "out"
+CONFIGURATOR = False    # not in the configurator app: the STL to print comes from Blender
 FULL_MESH = OUT / "applique_full.ply"   # full resolution, about 100 MB; not kept in git
 
 # the drawing area, in design units (mm at WIDTH = 240)

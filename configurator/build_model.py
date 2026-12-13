@@ -102,6 +102,8 @@ def render(triangles, path):
 def report(out_dir):
     """Print the size of each part in both units and render the biggest one."""
     parts = {stl.name: read_stl(stl) for stl in sorted(out_dir.glob("*.stl"))}
+    if not parts:
+        raise RuntimeError(f"The script finished without writing any STL files to {out_dir}.")
     print("\nfinished parts:")
     for name, triangles in parts.items():
         size = np.ptp(triangles.reshape(-1, 3), axis=0)

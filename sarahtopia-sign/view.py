@@ -11,6 +11,7 @@ from pathlib import Path
 import pyvista as pv
 
 OUT = Path(__file__).parent / "out"
+CONFIGURATOR = False    # an interactive viewer, not a model
 LETTER, NAME = "#f3f0ea", "#d63a7f"
 
 
