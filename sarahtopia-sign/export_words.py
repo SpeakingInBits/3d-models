@@ -1,8 +1,8 @@
 """Export TOPIA and "Sarah" as two whole, uncut words, for cutting and arranging yourself in a
 slicer or CAD tool.
 
-Uses the lettering, sizes and thicknesses from sarahtopia_sign.py. The words are plain solids:
-no recess, tongue, backing copy of "Sarah", keyholes or cuts. Run from the repo root:
+Uses the lettering, sizes and thicknesses from sarahtopia_sign.py. The words are plain solids,
+without the clear backing or the copy of "Sarah" behind the name. Run from the repo root:
 
     .venv/Scripts/python sarahtopia-sign/export_words.py
 
