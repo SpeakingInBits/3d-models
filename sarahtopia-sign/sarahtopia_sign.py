@@ -44,7 +44,8 @@ WORD = "TOPIA"
 WORD_FONT = "C:/Windows/Fonts/Montserrat-Black.ttf"
 NAME = "Sarah"
 NAME_FONT = "C:/Windows/Fonts/SCRIPTBL.TTF"   # Script MT Bold
-NAME_WIDTH = 0.6         # width of "Sarah" as a fraction of the width of TOPIA
+NAME_WIDTH = 0.5         # width of "Sarah" as a fraction of the width of TOPIA, before tilting
+NAME_ANGLE = 10.0        # tilt of "Sarah" in degrees, rising to the right
 NAME_SHIFT = (0.0, -10.0)  # move "Sarah" right and up from the middle of TOPIA
 
 # ---------------------------------------------------------------- thicknesses and fit
@@ -136,7 +137,7 @@ def layout():
     letters = sorted(word.faces(), key=lambda f: f.bounding_box().min.X)
     word_w = word.bounding_box().size.X
     name = sized_text(NAME, NAME_FONT, lambda w, h: NAME_WIDTH * word_w / w)
-    name = Pos(*NAME_SHIFT) * fuse(name.faces())
+    name = Pos(*NAME_SHIFT) * (Rot(0, 0, NAME_ANGLE) * fuse(name.faces()))
     return letters, name
 
 
