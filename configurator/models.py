@@ -2,7 +2,8 @@
 
 Nothing in a model's script needs to change for it to show up here. Any folder with a script that
 has a main() and an OUT folder is a model, and any constant set to a plain value above the first
-function is a parameter. Constants worked out from other constants are left alone, so they follow
+function is a parameter. A script that isn't meant for the app, such as a helper or a model that
+needs Blender or fonts the app doesn't have, sets CONFIGURATOR = False to stay out of it. Constants worked out from other constants are left alone, so they follow
 whatever the parameters are set to.
 """
 
@@ -108,7 +109,7 @@ def read_params(source, tree):
     params = []
     for name, node, line in assignments(tree):
         value = plain_value(node)
-        if value is None or name == "OUT":
+        if value is None or name in ("OUT", "CONFIGURATOR"):
             continue
         section = max((l for l in sections if l < line), default=None)
         title = sections[section] if section else "general"
@@ -134,8 +135,20 @@ def find_models():
         source = script.read_text(encoding="utf-8")
         tree = ast.parse(source)
         has_main = any(isinstance(n, ast.FunctionDef) and n.name == "main" for n in tree.body)
-        if not has_main or "OUT" not in [name for name, _, _ in assignments(tree)]:
+        constants = {name: node for name, node, _ in assignments(tree)}
+        if not has_main or "OUT" not in constants:
+            continue
+        if "CONFIGURATOR" in constants and plain_value(constants["CONFIGURATOR"]) is False:
             continue
         summary = (ast.get_docstring(tree) or "").split("\n\n")[0].replace("\n", " ")
         models.append(Model(read_title(script.parent), summary, script, read_params(source, tree)))
+    # the app and its builds are keyed by folder, so a folder can only hold one model
+    folders = {}
+    for model in models:
+        folders.setdefault(model.key, []).append(model.script.name)
+    shared = {key: names for key, names in folders.items() if len(names) > 1}
+    if shared:
+        raise ValueError("Only one script per folder can be a model. Set CONFIGURATOR = False in "
+                         "the others: " + "; ".join(f"{key}: {', '.join(names)}"
+                                                    for key, names in shared.items()))
     return models

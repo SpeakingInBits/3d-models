@@ -138,6 +138,11 @@ New models show up on their own. A model is any folder with a script that has a 
 and an `OUT` constant. Every constant set to a plain value above the first function becomes a
 parameter, grouped by the `# ---- section` comments, with its end-of-line comment as the note.
 
+Only one script in a folder can be a model, because the app keys models and builds by folder.
+Packaging stops with an error naming the scripts if two qualify. To keep a script out of the app,
+such as a helper, a viewer, or a model that needs Blender or fonts that don't come with Windows,
+set `CONFIGURATOR = False` above its first function.
+
 Numbers with a decimal point are treated as lengths in millimetres, and whole numbers as counts.
 Names containing `ANGLE`, `TILT` or `OVERHANG` are degrees. Write a length as `10.0`, not `10`, or
 it won't get an inch box.

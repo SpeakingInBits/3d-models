@@ -81,6 +81,8 @@ STL_TOLERANCE = 0.05
 STL_ANGULAR_TOLERANCE = 0.3
 
 OUT = Path(__file__).parent / "out"
+CONFIGURATOR = False    # a one-off sign, not in the configurator app; it also needs fonts that
+                        # don't come with Windows
 
 
 # ---------------------------------------------------------------- 2D layout

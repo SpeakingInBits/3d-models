@@ -20,6 +20,7 @@ from build123d import Compound, Mesher, Plane, Pos, export_step, extrude
 from sarahtopia_sign import BACK_T, NAME, NAME_T, WORD, fuse, layout, save_stl
 
 OUT = Path(__file__).parent / "out" / "words"
+CONFIGURATOR = False    # a helper for the sign, not in the configurator app
 
 
 def main():
