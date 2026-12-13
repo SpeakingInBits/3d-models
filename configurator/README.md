@@ -78,7 +78,7 @@ PNG with transparency on and upload it to Cricut the same way.
 The app keeps a background worker running with the CAD libraries loaded, which uses about 450 MB of
 memory. The first rebuild after opening waits for it to load, which takes about 5 seconds. After
 that, the time is mostly the model's own geometry, roughly 2 seconds for the sticker stand, 3 for
-the phone stand, 6 for the tip cup and 11 for the barista cup.
+the phone stand and 6 for the tip cup.
 
 Previews and the 3D view are drawn on the CPU, so the app also works without OpenGL, such as on virtual machines
 and remote desktops.
